@@ -284,6 +284,40 @@ const DEFAULT_CHANNELS = [
     subtitle: 'Hunan TV International • Variety Show & Drama China'
   },
   {
+    id: 'newtv-wetv-drama',
+    name: 'NewTV / WeTV Drama (家庭剧场)',
+    category: 'China',
+    quality: '1080p',
+    logo: 'https://i.imgur.com/GyHaZ8X.png',
+    url: 'http://38.75.136.137:98/gslb/dsdqpub/jtjc.m3u8?auth=testpub',
+    backupUrl: 'http://38.75.136.137:98/gslb/dsdqpub/dyjc.m3u8?auth=testpub',
+    ref: '',
+    ua: '',
+    subtitle: 'NewTV Tencent • Serial Drama China Keluarga & Romantis 24 Jam'
+  },
+  {
+    id: 'asiancrush-tv',
+    name: 'AsianCrush (Asian Drama & Movie)',
+    category: 'China',
+    quality: '1080p',
+    logo: '',
+    url: 'https://linear-900.frequency.stream/dist/cineverse/900/hls/master/playlist.m3u8',
+    ref: '',
+    ua: '',
+    subtitle: '24/7 Drama & Film Asia Pilihan (Sub English / Indo CC)'
+  },
+  {
+    id: 'mango-cartoon',
+    name: 'Mango Golden Eagle Anime (金鹰卡通)',
+    category: 'China',
+    quality: '1080p',
+    logo: 'https://parco-zh.github.io/demo/HNWS.png',
+    url: 'https://liveapi.mgtv.com/',
+    mgtvId: 287,
+    directLocal: true,
+    subtitle: 'Mango TV Animation • Donghua & Kartun Tiongkok 24 Jam'
+  },
+  {
     id: 'dragon-tv',
     name: 'Dragon TV (东方卫视)',
     category: 'China',

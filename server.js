@@ -430,8 +430,58 @@ async function getLiveEvents() {
   return eventsCache.data;
 }
 
-function rewriteM3u8(content, baseUrl, ua, ref, hostPrefix = '', cookie = '') {
+// Domains whose HTTPS .ts segments send Access-Control-Allow-Origin: * and can be loaded directly by the browser
+// to save ~95% of Vercel serverless bandwidth and function invocations.
+const DIRECT_SEGMENT_HOSTS = /(^|\.)(op-group1-densxvisionhd-1\.dens\.tv|ott-balancer\.tvri\.go\.id|lnd0t3b922\.tenbytecdn\.com|cdn-us-east-prod-ingest-infra-dacast-com\.akamaized\.net|vod\.ikbc\.co\.kr|d2p4mrcwl6ly4\.cloudfront\.net|d1flvb4iqlercm\.cloudfront\.net)$/i;
+
+// Trim huge multi-hour DVR live playlists (like RCTI+ poclive 1,500-segment 97KB playlists) to the latest 12 segments
+function trimLiveDvrM3u8(content) {
+  if (
+    !content ||
+    content.includes('#EXT-X-STREAM-INF') ||
+    content.includes('#EXT-X-ENDLIST') ||
+    content.includes('#EXT-X-PLAYLIST-TYPE:VOD') ||
+    content.includes('#EXT-X-DISCONTINUITY')
+  ) {
+    return content;
+  }
   const lines = content.split(/\r?\n/);
+  const extinfIndices = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].trim().startsWith('#EXTINF:')) {
+      extinfIndices.push(i);
+    }
+  }
+  const KEEP_SEGMENTS = 12;
+  if (extinfIndices.length <= KEEP_SEGMENTS + 3) {
+    return content;
+  }
+  const dropCount = extinfIndices.length - KEEP_SEGMENTS;
+  let firstKeepLine = extinfIndices[dropCount];
+  while (firstKeepLine > 0 && lines[firstKeepLine - 1].trim().startsWith('#EXT-X-PROGRAM-DATE-TIME')) {
+    firstKeepLine--;
+  }
+  const firstSegmentLine = (() => {
+    let idx = extinfIndices[0];
+    while (idx > 0 && lines[idx - 1].trim().startsWith('#EXT-X-PROGRAM-DATE-TIME')) {
+      idx--;
+    }
+    return idx;
+  })();
+
+  const headerLines = lines.slice(0, firstSegmentLine).map((l) => {
+    const m = l.match(/^#EXT-X-MEDIA-SEQUENCE:(\d+)/);
+    if (m) {
+      return `#EXT-X-MEDIA-SEQUENCE:${parseInt(m[1], 10) + dropCount}`;
+    }
+    return l;
+  });
+  return [...headerLines, ...lines.slice(firstKeepLine)].join('\n');
+}
+
+function rewriteM3u8(content, baseUrl, ua, ref, hostPrefix = '', cookie = '') {
+  const trimmedContent = trimLiveDvrM3u8(content);
+  const lines = trimmedContent.split(/\r?\n/);
   const buildProxyUrl = (rawTarget) => {
     const trimmedTarget = rawTarget.trim();
     if (trimmedTarget.startsWith('data:')) return trimmedTarget;
@@ -441,6 +491,13 @@ function rewriteM3u8(content, baseUrl, ua, ref, hostPrefix = '', cookie = '') {
     } catch (_) {
       return rawTarget;
     }
+    try {
+      const parsedAbs = new URL(absUrl);
+      const isMediaSeg = /\.(ts|m4s|aac|mp4)(\?|$)/i.test(parsedAbs.pathname);
+      if (isMediaSeg && parsedAbs.protocol === 'https:' && DIRECT_SEGMENT_HOSTS.test(parsedAbs.hostname)) {
+        return absUrl;
+      }
+    } catch (_) {}
     const params = new URLSearchParams();
     params.set('url', absUrl);
     if (ua) params.set('ua', ua);
