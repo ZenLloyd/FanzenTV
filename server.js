@@ -48,6 +48,9 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.ico': 'image/x-icon',
   '.m3u': 'audio/x-mpegurl; charset=utf-8',
   '.m3u8': 'application/vnd.apple.mpegurl; charset=utf-8'

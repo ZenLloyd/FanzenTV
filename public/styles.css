@@ -378,8 +378,19 @@ video.aspect-stretch {
 
 .overlay-actions {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
   margin-top: 4px;
+}
+
+.overlay-actions a.btn-primary,
+.overlay-actions a.btn-secondary {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
 }
 
 /* Now Playing Bar */
@@ -711,6 +722,32 @@ video.aspect-stretch {
 
 .channel-list.mobile-grid .ch-number {
   display: none;
+}
+
+.channel-list.mobile-grid .channel-card {
+  padding: 9px 8px;
+  gap: 8px;
+}
+
+.channel-list.mobile-grid .ch-logo {
+  width: 38px;
+  height: 38px;
+}
+
+.channel-list.mobile-grid .ch-name {
+  padding-right: 18px;
+  font-size: 0.8rem;
+}
+
+.channel-list.mobile-grid .ch-actions {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+
+.channel-list.mobile-grid .fav-btn {
+  padding: 2px 4px;
+  font-size: 0.9rem;
 }
 
 .ch-logo {

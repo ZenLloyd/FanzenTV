@@ -6,7 +6,7 @@ const DEFAULT_CHANNELS = [
     name: 'RCTI',
     category: 'Indonesia',
     quality: '720p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/RCTI_logo_2015.svg/512px-RCTI_logo_2015.svg.png',
+    logo: '/logos/rcti-hd.svg',
     url: '/api/rctiplus?id=1',
     directLocal: false,
     subtitle: 'Siaran Nasional • Timnas Indonesia, MasterChef & Sinetron'
@@ -16,7 +16,7 @@ const DEFAULT_CHANNELS = [
     name: 'MNCTV',
     category: 'Indonesia',
     quality: '720p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/MNCTV_logo_2015.svg/512px-MNCTV_logo_2015.svg.png',
+    logo: '/logos/mnctv-hd.png',
     url: '/api/rctiplus?id=2',
     backupUrl: 'https://linier-mnctv.rctiplus.id/mnctv-sdi.m3u8',
     ref: 'https://www.rctiplus.com/',
@@ -51,7 +51,7 @@ const DEFAULT_CHANNELS = [
     name: 'Trans TV',
     category: 'Indonesia',
     quality: '720p',
-    logo: 'https://upload.wikimedia.org/wikipedia/en/thumb/6/62/Trans_TV_2013.svg/512px-Trans_TV_2013.svg.png',
+    logo: '/logos/transtv-hd.svg',
     url: 'https://live.cnbcindonesia.com/transtv/smil:transtv.smil/playlist.m3u8',
     ref: 'https://www.cnbcindonesia.com/',
     ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',
@@ -62,7 +62,7 @@ const DEFAULT_CHANNELS = [
     name: 'Indosiar',
     category: 'Indonesia',
     quality: '720p50',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Indosiar_2015.svg/512px-Indosiar_2015.svg.png',
+    logo: '/logos/indosiar-hd.svg',
     url: 'https://op-group1-densxvisionhd-1.dens.tv/h/h0235/index.m3u8',
     backupUrl: 'http://103.165.207.108:8000/play/a00c/index.m3u8',
     directLocal: true,
@@ -88,7 +88,7 @@ const DEFAULT_CHANNELS = [
     name: 'ANTV',
     category: 'Indonesia',
     quality: 'HD',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Antv_logo.svg/512px-Antv_logo.svg.png',
+    logo: '/logos/antv-hd.svg',
     url: 'http://103.165.207.108:8000/play/a004/index.m3u8',
     backupUrl: 'https://dsgtq5sngxkde.cloudfront.net/antv/index.m3u8',
     ref: '',
@@ -100,7 +100,7 @@ const DEFAULT_CHANNELS = [
     name: 'MDTV / NET.',
     category: 'Indonesia',
     quality: '720p50',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/MDTV_logo.svg/512px-MDTV_logo.svg.png',
+    logo: '/logos/mdtv-net-hd.svg',
     url: 'https://op-group1-densxvisionhd-1.dens.tv/h/h223/index.m3u8',
     backupUrl: 'https://op-group1-densxvisionhd-1.dens.tv/h/h223/02.m3u8',
     directLocal: true,
@@ -113,7 +113,7 @@ const DEFAULT_CHANNELS = [
     name: 'RTV (Rajawali TV)',
     category: 'Indonesia',
     quality: '720p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/RTV_Indonesia_logo.svg/512px-RTV_Indonesia_logo.svg.png',
+    logo: '/logos/rtv-hd.jpg',
     url: 'https://op-group1-densxvisionhd-1.dens.tv/h/h10/index.m3u8',
     backupUrl: 'https://op-group1-densxvisionhd-1.dens.tv/h/h10/01.m3u8',
     directLocal: true,
@@ -126,7 +126,7 @@ const DEFAULT_CHANNELS = [
     name: 'Mentari TV',
     category: 'Indonesia',
     quality: '720p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Mentari_TV_2022.svg/512px-Mentari_TV_2022.svg.png',
+    logo: '/logos/mentari-tv.png',
     url: '/api/vidio?id=8237-mentari-tv',
     externalWatchUrl: 'https://www.vidio.com/live/8237-mentari-tv',
     subtitle: 'Siaran Nasional • Kartun Anak & Keluarga (Geo-ID Vidio)'
@@ -136,7 +136,7 @@ const DEFAULT_CHANNELS = [
     name: 'TVRI Nasional',
     category: 'Indonesia',
     quality: '720p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/512px-TVRILogo2019.svg.png',
+    logo: '/logos/tvri-nasional.svg',
     url: 'https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8',
     backupUrl: '/api/vidio?id=6441-tvri',
     directLocal: true,
@@ -149,7 +149,7 @@ const DEFAULT_CHANNELS = [
     name: 'BTV',
     category: 'Indonesia',
     quality: '1080p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/BTV_%28Indonesia%29_logo_%282025%29.svg/512px-BTV_%28Indonesia%29_logo_%282025%29.svg.png',
+    logo: '/logos/btv-hd.svg',
     url: 'https://lnd0t3b922.tenbytecdn.com/ta-sg1/90369cf5-6ac2-411d-b3d0-15fae10a2e2c/master.m3u8',
     backupUrl: 'https://op-group1-densxvisionhd-1.dens.tv/h/h313/stream.m3u8',
     directLocal: true,
@@ -257,7 +257,7 @@ const DEFAULT_CHANNELS = [
     name: 'Zhejiang TV (浙江卫视)',
     category: 'China',
     quality: '1080p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Zhejiang_Television_logo.svg/512px-Zhejiang_Television_logo.svg.png',
+    logo: '/logos/zhejiang-tv.png',
     url: 'http://74.91.26.218:82/live/zjwshd.m3u8',
     backupUrl: 'https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8',
     ref: '',
@@ -336,7 +336,7 @@ const DEFAULT_CHANNELS = [
     name: 'Dragon TV (东方卫视)',
     category: 'China',
     quality: '1080p',
-    logo: 'https://upload.wikimedia.org/wikipedia/zh/thumb/6/6f/Dragon_ Television_logo.svg/512px-Dragon_Television_logo.svg.png',
+    logo: '/logos/dragon-tv.png',
     url: 'http://74.91.26.218:82/live/dfwshd.m3u8',
     ref: '',
     ua: '',
@@ -347,7 +347,7 @@ const DEFAULT_CHANNELS = [
     name: 'Jiangsu TV (江苏卫视)',
     category: 'China',
     quality: '1080p',
-    logo: 'https://upload.wikimedia.org/wikipedia/zh/thumb/9/9e/Jiangsu_Television_logo.svg/512px-Jiangsu_Television_logo.svg.png',
+    logo: '',
     url: 'http://74.91.26.218:82/live/jswshd.m3u8',
     ref: '',
     ua: '',
@@ -441,7 +441,7 @@ const DEFAULT_CHANNELS = [
     name: 'MBC Korea',
     category: 'Korea',
     quality: '1080p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/MBCNET_%EB%A1%9C%EA%B3%A0.svg/512px-MBCNET_%EB%A1%9C%EA%B3%A0.svg.png',
+    logo: '/logos/mbc-drama-kr.svg',
     url: 'https://cdn-us-east-prod-ingest-infra-dacast-com.akamaized.net/624ff8f9-db18-da92-4d42-896fa2ff3eb3/source/index.m3u8',
     ref: '',
     ua: '',
@@ -452,7 +452,7 @@ const DEFAULT_CHANNELS = [
     name: 'SBS KBC Korea',
     category: 'Korea',
     quality: '1080p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/SBS_Logo_%282010%29.svg/512px-SBS_Logo_%282010%29.svg.png',
+    logo: '/logos/sbs-kbc-kr.png',
     url: 'https://vod.ikbc.co.kr/KBCTV/tv/playlist.m3u8',
     backupUrl: 'https://stream.ubc.co.kr/hls/ubctvstream/index.m3u8',
     ref: '',
@@ -464,7 +464,7 @@ const DEFAULT_CHANNELS = [
     name: 'MBC Daejeon (대전MBC)',
     category: 'Korea',
     quality: '720p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/MBCNET_%EB%A1%9C%EA%B3%A0.svg/512px-MBCNET_%EB%A1%9C%EA%B3%A0.svg.png',
+    logo: '/logos/mbc-drama-kr.svg',
     url: 'https://ns1.tjmbc.co.kr/live/myStream.sdp/playlist.m3u8',
     backupUrl: 'https://stream.chmbc.co.kr/TV/myStream/playlist.m3u8',
     ref: '',
@@ -476,7 +476,7 @@ const DEFAULT_CHANNELS = [
     name: 'Arirang TV',
     category: 'Korea',
     quality: '1080p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Arirang_TV_logo.svg/512px-Arirang_TV_logo.svg.png',
+    logo: '/logos/arirang-tv-kr.png',
     url: 'http://amdlive-ch01.ctnd.com.edgesuite.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8',
     backupUrl: 'https://freem3u.xyz/api/live/play.m3u8?vid=111',
     ref: '',
@@ -513,7 +513,7 @@ const DEFAULT_CHANNELS = [
     name: 'NHK World Japan',
     category: 'Jepang',
     quality: '1080p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/NHK_World-Japan_logo_2020.svg/512px-NHK_World-Japan_logo_2020.svg.png',
+    logo: '/logos/nhk-world-jp.jpg',
     url: '/api/vidio?id=7968-nhk-world-japan',
     backupUrl: 'https://nhkwlive-ojp.akamaized.net/hls/live/2003459/nhkwlive-ojp-en/index.m3u8',
     ref: '',
@@ -584,7 +584,7 @@ const DEFAULT_CHANNELS = [
     name: 'TVRI Sport',
     category: 'Sports',
     quality: '1080p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/TVRI_Sport_2022.svg/512px-TVRI_Sport_2022.svg.png',
+    logo: '/logos/tvri-sport.svg',
     url: 'https://ott-balancer.tvri.go.id/live/eds/SportHD/hls/SportHD.m3u8',
     directLocal: true,
     ref: '',
@@ -749,7 +749,7 @@ const DEFAULT_CHANNELS = [
     name: 'tvOne',
     category: 'News',
     quality: '720p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/TvOne_2023.svg/512px-TvOne_2023.svg.png',
+    logo: '/logos/tvone-hd.svg',
     url: 'https://op-group1-densxvisionhd-1.dens.tv/h/h40/index.m3u8',
     backupUrl: 'https://op-group1-densxvisionhd-1.dens.tv/h/h40/01.m3u8',
     directLocal: true,
@@ -762,7 +762,7 @@ const DEFAULT_CHANNELS = [
     name: 'iNews TV',
     category: 'News',
     quality: '720p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/INews_logo_%282023%29.svg/512px-INews_logo_%282023%29.svg.png',
+    logo: '/logos/inews-hd.png',
     url: '/api/rctiplus?id=4',
     backupUrl: 'https://dsgtq5sngxkde.cloudfront.net/inews/index.m3u8',
     ref: 'https://www.visionplus.id/',
@@ -786,7 +786,7 @@ const DEFAULT_CHANNELS = [
     name: 'CNBC Indonesia',
     category: 'News',
     quality: '720p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/CNBC_Indonesia_2025.svg/512px-CNBC_Indonesia_2025.svg.png',
+    logo: '/logos/cnbc-indonesia.svg',
     url: 'https://video.detik.com/livecnbc/smil:cnbctv/playlist.m3u8',
     backupUrl: 'https://video.detik.com/livecnbc/smil:cnbctv/chunklist_w1279679883_b384000_sleng.m3u8',
     ref: 'https://www.cnbcindonesia.com/',
@@ -811,7 +811,7 @@ const DEFAULT_CHANNELS = [
     name: 'TVRI World',
     category: 'News',
     quality: '1080p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/TVRIWorld.png/512px-TVRIWorld.png',
+    logo: '/logos/tvri-world.png',
     url: 'https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8',
     backupUrl: 'https://op-flashcon-digdayahd-1.dens.tv/h/h249/index.m3u8?app_type=web&userid=jjj&chname=TVRI_World',
     directLocal: true,
@@ -839,7 +839,7 @@ const DEFAULT_CHANNELS = [
     name: 'TVRI Jawa Barat',
     category: 'Daerah',
     quality: '720p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/512px-TVRILogo2019.svg.png',
+    logo: '/logos/tvri-nasional.svg',
     url: 'https://ott-balancer.tvri.go.id/live/eds/Jabar/hls/Jabar.m3u8',
     directLocal: true,
     ref: '',
@@ -851,7 +851,7 @@ const DEFAULT_CHANNELS = [
     name: 'TVRI Jawa Timur',
     category: 'Daerah',
     quality: '720p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/512px-TVRILogo2019.svg.png',
+    logo: '/logos/tvri-nasional.svg',
     url: 'https://ott-balancer.tvri.go.id/live/eds/Jatim/hls/Jatim.m3u8',
     directLocal: true,
     ref: '',
@@ -863,7 +863,7 @@ const DEFAULT_CHANNELS = [
     name: 'TVRI Yogyakarta',
     category: 'Daerah',
     quality: '720p',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/512px-TVRILogo2019.svg.png',
+    logo: '/logos/tvri-nasional.svg',
     url: 'https://ott-balancer.tvri.go.id/live/eds/Jogjakarta/hls/Jogjakarta.m3u8',
     directLocal: true,
     ref: '',
@@ -1170,21 +1170,26 @@ function showOverlay(msg, isError = false) {
   playerOverlay.classList.remove('hidden');
   overlayMessage.textContent = msg;
   const extBtn = document.getElementById('externalWatchBtn');
+  const switchBtn = document.getElementById('switchBackupBtn');
   if (isError) {
     playerSpinner.classList.add('hidden');
     overlayActions.classList.remove('hidden');
     if (extBtn) {
       if (currentChannel && currentChannel.externalWatchUrl) {
         extBtn.href = currentChannel.externalWatchUrl;
+        extBtn.textContent = 'Tonton di Vidio';
         extBtn.classList.remove('hidden');
+        if (switchBtn) switchBtn.classList.add('hidden');
       } else {
         extBtn.classList.add('hidden');
+        if (switchBtn) switchBtn.classList.remove('hidden');
       }
     }
   } else {
     playerSpinner.classList.remove('hidden');
     overlayActions.classList.add('hidden');
     if (extBtn) extBtn.classList.add('hidden');
+    if (switchBtn) switchBtn.classList.remove('hidden');
   }
 }
 
