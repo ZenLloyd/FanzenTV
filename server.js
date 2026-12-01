@@ -230,7 +230,9 @@ async function getVidioAuthSession() {
     'https://www.vidio.com/auth',
     {
       Origin: 'https://www.vidio.com',
-      Referer: 'https://www.vidio.com/'
+      Referer: 'https://www.vidio.com/',
+      'X-Country-Id': 'ID',
+      'X-Country-Alpha2': 'ID'
     },
     0,
     'POST'
@@ -299,44 +301,58 @@ async function resolveVidioHlsFromMikrofast(id) {
 
 function cleanVidioMasterM3u8(rawText) {
   if (!rawText || !rawText.includes('#EXTM3U')) return rawText;
-  let text = rawText.replace(/(#EXT-X-MEDIA:TYPE=AUDIO[^\n]*?)DEFAULT=NO/g, '$1DEFAULT=YES');
-  if (text.includes('avc1.') && text.includes('av01.')) {
-    const lines = text.split(/\r?\n/);
-    const filtered = [];
-    for (let i = 0; i < lines.length; i++) {
-      if (lines[i].startsWith('#EXT-X-STREAM-INF') && lines[i].includes('CODECS="av01.')) {
-        i++; // skip the av01 stream URL line as well
+  let text = rawText
+    // Convert Vidio 3-minute preview timeshift URLs to real-time 24/7 live playlists
+    .replace(/\/timeshift-\d+-\d+\.m3u8/g, '/index.m3u8')
+    .replace(/(#EXT-X-MEDIA:TYPE=AUDIO[^\n]*?)DEFAULT=NO/g, '$1DEFAULT=YES');
+  const lines = text.split(/\r?\n/);
+  const hasAvc = text.includes('avc1.');
+  const hasPrimary = text.includes('PATHWAY-ID="primary"');
+  const filtered = [];
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (line.startsWith('#EXT-X-CONTENT-STEERING:')) {
+      continue;
+    }
+    if (hasPrimary && line.startsWith('#EXT-X-MEDIA:') && line.includes('GROUP-ID="backup-audio"')) {
+      continue;
+    }
+    if (line.startsWith('#EXT-X-STREAM-INF')) {
+      if ((hasAvc && line.includes('CODECS="av01.')) || (hasPrimary && line.includes('PATHWAY-ID="backup"'))) {
+        i++; // skip corresponding stream URL line
         continue;
       }
-      filtered.push(lines[i]);
     }
-    text = filtered.join('\n');
+    filtered.push(line);
   }
-  return text;
+  return filtered.join('\n');
 }
 
 async function resolveVidioHlsUrl(slug, attempt = 0, clientIp = '') {
   try {
     const id = parseInt(slug, 10);
-    const { encryptedKey, cookieHeader } = await getVidioAuthSession();
+    const { encryptedKey } = await getVidioAuthSession();
 
     const { res: embedRes } = await fetchRemote(
       `https://www.vidio.com/live/${slug}/embed`,
       {
         Referer: 'https://www.vidio.com/',
-        Cookie: cookieHeader
+        Cookie: 'country_id=ID',
+        'X-Country-Id': 'ID',
+        'X-Country-Alpha2': 'ID'
       },
       0,
       'GET',
       clientIp
     );
+    const embedSetCookies = (embedRes.headers['set-cookie'] || []).map((c) => c.split(';')[0]).filter(Boolean);
+    const freshCookie = ['country_id=ID', ...embedSetCookies.filter((c) => !c.startsWith('country_id='))].join('; ');
     const embedHtml = (await readStreamBuffer(embedRes, embedRes.headers['content-encoding'])).toString('utf8');
     const sigMatch = embedHtml.match(
-      /\\"streamSignature\\":\{\\"clientId\\":\\"([^"\\]+)\\",\\"signature\\":\\"([^"\\]+)\\"\}/
+      /\\?"streamSignature\\?":\{\\?"clientId\\?":\\?"([^"\\]+)\\?",\\?"signature\\?":\\?"([^"\\]+)\\?"\}/
     );
     if (!sigMatch) {
-      const { syntheticMaster, baseUrl } = await resolveVidioHlsFromMikrofast(id);
-      return { hlsUrl: null, syntheticMaster, baseUrl };
+      throw new Error(`Stream signature not found for Vidio channel ${slug}`);
     }
     const [, clientId, signature] = sigMatch;
 
@@ -345,7 +361,9 @@ async function resolveVidioHlsUrl(slug, attempt = 0, clientIp = '') {
       {
         Origin: 'https://www.vidio.com',
         Referer: `https://www.vidio.com/live/${slug}/embed`,
-        Cookie: cookieHeader,
+        Cookie: freshCookie,
+        'X-Country-Id': 'ID',
+        'X-Country-Alpha2': 'ID',
         'X-Api-Key': encryptedKey,
         'X-Secure-Level': '2',
         'X-API-Platform': 'web-desktop',
@@ -364,25 +382,22 @@ async function resolveVidioHlsUrl(slug, attempt = 0, clientIp = '') {
     if (attrs.is_drm || (hlsUrl && hlsUrl.includes('/drm/'))) {
       throw new Error(`Stream ${slug} is DRM protected (PPV)`);
     }
-    if (!hlsUrl || (process.env.VERCEL && hlsUrl.includes('geo-id-'))) {
-      // Fallback to Indonesian token relay (Mikrofast MPD -> Shaka HLS conversion) when running on Singapore Vercel
-      const { syntheticMaster, baseUrl } = await resolveVidioHlsFromMikrofast(id);
-      return { hlsUrl: null, syntheticMaster, baseUrl };
+    if (!hlsUrl) {
+      const errTitle = streamJson?.errors?.[0]?.title || 'no_stream_url';
+      throw new Error(`Vidio returned no stream for ${slug} (${errTitle})`);
+    }
+    if (process.env.VERCEL && hlsUrl.includes('geo-id-')) {
+      throw new Error(`Stream ${slug} is geo-restricted to Indonesia (geo-id)`);
     }
     return { hlsUrl, syntheticMaster: null, baseUrl: null };
   } catch (err) {
-    if (/DRM protected/i.test(err.message)) {
+    if (/DRM protected|geo-restricted/i.test(err.message)) {
       throw err;
     }
     if (attempt < 1 && /ECONNRESET|timeout|ETIMEDOUT/i.test(err.message)) {
       cachedVidioApiKey = null;
       return resolveVidioHlsUrl(slug, attempt + 1, clientIp);
     }
-    try {
-      const id = parseInt(slug, 10);
-      const { syntheticMaster, baseUrl } = await resolveVidioHlsFromMikrofast(id);
-      return { hlsUrl: null, syntheticMaster, baseUrl };
-    } catch (_) {}
     throw err;
   }
 }
@@ -432,7 +447,7 @@ async function getLiveEvents() {
 
 // Domains whose HTTPS .ts segments send Access-Control-Allow-Origin: * and can be loaded directly by the browser
 // to save ~95% of Vercel serverless bandwidth and function invocations.
-const DIRECT_SEGMENT_HOSTS = /(^|\.)(op-group1-densxvisionhd-1\.dens\.tv|ott-balancer\.tvri\.go\.id|lnd0t3b922\.tenbytecdn\.com|cdn-us-east-prod-ingest-infra-dacast-com\.akamaized\.net|vod\.ikbc\.co\.kr|d2p4mrcwl6ly4\.cloudfront\.net|d1flvb4iqlercm\.cloudfront\.net)$/i;
+const DIRECT_SEGMENT_HOSTS = /(^|\.)(op-group1-densxvisionhd-1\.dens\.tv|op-flashcon-digdayahd-1\.dens\.tv|op-flashcon-digdayasd-1\.dens\.tv|ott-balancer\.tvri\.go\.id|lnd0t3b922\.tenbytecdn\.com|pull\.daaiplus\.com|nusantaratv\.siar\.us|cdn-us-east-prod-ingest-infra-dacast-com\.akamaized\.net|vod\.ikbc\.co\.kr|d2p4mrcwl6ly4\.cloudfront\.net|d1flvb4iqlercm\.cloudfront\.net)$/i;
 
 // Trim huge multi-hour DVR live playlists (like RCTI+ poclive 1,500-segment 97KB playlists) to the latest 12 segments
 function trimLiveDvrM3u8(content) {
