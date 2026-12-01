@@ -202,16 +202,17 @@ const DEFAULT_CHANNELS = [
     subtitle: 'Media Group • Hiburan, Lifestyle & Budaya Nasional'
   },
   {
-    id: 'rock-action',
-    name: 'ROCK Action',
+    id: 'wedotv-movies',
+    name: 'wedotv Movies',
     category: 'Indonesia',
-    quality: '720p',
-    logo: 'https://www.dens.tv/images/channel-logo/44.jpg',
-    url: 'https://dsgtq5sngxkde.cloudfront.net/rockaction/index.m3u8',
-    backupUrl: 'https://dsgtq5sngxkde.cloudfront.net/kix/index.m3u8',
-    ref: 'https://www.visionplus.id/',
-    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    subtitle: 'Saluran Film Action & Box Office Hollywood'
+    quality: '1080p',
+    logo: 'https://picture.dens.tv/wp/img/tvchannels_v1/340x160/1745228970_tvchannels_v1.jpg',
+    url: 'https://op-group1-densxvisionhd-1.dens.tv/h/h70/wedotv_movie.m3u8',
+    backupUrl: 'https://op-group1-densxvisionhd-1.dens.tv/h/h18/index.m3u8',
+    directLocal: true,
+    ref: 'https://www.dens.tv/',
+    ua: 'DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1',
+    subtitle: 'Saluran Film Action, Thriller & Box Office 1080p'
   },
   {
     id: 'daai-tv',
@@ -420,16 +421,17 @@ const DEFAULT_CHANNELS = [
     subtitle: 'Shenzhen Satellite TV • Serial Drama & Lifestyle Modern'
   },
   {
-    id: 'celestial-movies',
-    name: 'Celestial Movies',
+    id: 'cctv4-mandarin',
+    name: 'CCTV-4 Asia (中文国际)',
     category: 'China',
     quality: 'HD',
-    logo: 'https://www.dens.tv/images/channel-logo/99.jpg',
-    url: 'https://dsgtq5sngxkde.cloudfront.net/celestialmovies/index.m3u8',
-    backupUrl: 'https://dsgtq5sngxkde.cloudfront.net/celestialclassic/index.m3u8',
-    ref: 'https://www.visionplus.id/',
-    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    subtitle: 'Sinema Hong Kong & Box Office Mandarin'
+    logo: 'https://www.dens.tv/images/channel-logo/85.jpg',
+    url: 'https://op-group1-densxvisionhd-1.dens.tv/h/h22/index.m3u8',
+    backupUrl: 'http://74.91.26.218:82/live/cctv4hd.m3u8',
+    directLocal: true,
+    ref: 'https://www.dens.tv/',
+    ua: 'DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1',
+    subtitle: 'CCTV-4 International • Drama, Budaya & Berita Mandarin'
   },
 
   // ==================== KOREA ====================
