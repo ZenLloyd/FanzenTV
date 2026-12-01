@@ -132,6 +132,50 @@ const DEFAULT_CHANNELS = [
     subtitle: 'Siaran Nasional • Kartun Anak & Keluarga (Geo-ID Vidio)'
   },
   {
+    id: 'nickelodeon-hd',
+    name: 'Nickelodeon',
+    category: 'Indonesia',
+    quality: 'HD',
+    logo: '/logos/nickelodeon-hd.png',
+    url: 'http://103.165.207.108:8000/play/a00v/index.m3u8',
+    ref: '',
+    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+    subtitle: 'Kartun & Keluarga • SpongeBob, The Loud House & PAW Patrol'
+  },
+  {
+    id: 'nick-jr-hd',
+    name: 'Nick Jr',
+    category: 'Indonesia',
+    quality: 'HD',
+    logo: '/logos/nick-jr-hd.png',
+    url: 'http://103.165.207.108:8000/play/a00u/index.m3u8',
+    ref: '',
+    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+    subtitle: 'Kartun Anak • PAW Patrol, Dora & Blaze'
+  },
+  {
+    id: 'dreamworks-hd',
+    name: 'DreamWorks',
+    category: 'Indonesia',
+    quality: 'HD',
+    logo: '/logos/dreamworks-hd.png',
+    url: 'http://103.165.207.108:8000/play/a00x/index.m3u8',
+    ref: '',
+    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+    subtitle: 'Animasi Keluarga • Kung Fu Panda, Trolls & Madagascar'
+  },
+  {
+    id: 'cinemachi-kids',
+    name: 'Cinemachi Kids',
+    category: 'Indonesia',
+    quality: 'HD',
+    logo: '/logos/cinemachi-kids.png',
+    url: 'http://103.165.207.108:8000/play/a00w/index.m3u8',
+    ref: '',
+    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+    subtitle: 'Film Animasi & Hiburan Anak 24 Jam'
+  },
+  {
     id: 'tvri-nasional',
     name: 'TVRI Nasional',
     category: 'Indonesia',
@@ -214,6 +258,39 @@ const DEFAULT_CHANNELS = [
     ref: 'https://www.dens.tv/',
     ua: 'DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1',
     subtitle: 'Saluran Film Action, Thriller & Box Office 1080p'
+  },
+  {
+    id: 'rock-action',
+    name: 'ROCK Action',
+    category: 'Indonesia',
+    quality: 'HD',
+    logo: '/logos/rock-action.png',
+    url: 'http://103.165.207.108:8000/play/a00k/index.m3u8',
+    ref: '',
+    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+    subtitle: 'Film Aksi, Thriller & Blockbuster 24 Jam'
+  },
+  {
+    id: 'rock-entertainment',
+    name: 'ROCK Entertainment',
+    category: 'Indonesia',
+    quality: 'HD',
+    logo: '/logos/rock-entertainment.png',
+    url: 'http://103.165.207.108:8000/play/a00l/index.m3u8',
+    ref: '',
+    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+    subtitle: 'Serial Barat, Reality Show & Hiburan Internasional'
+  },
+  {
+    id: 'axn-hd',
+    name: 'AXN',
+    category: 'Indonesia',
+    quality: 'HD',
+    logo: '/logos/axn-hd.png',
+    url: 'http://103.165.207.108:8000/play/a00n/index.m3u8',
+    ref: '',
+    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+    subtitle: 'Serial Aksi, Kriminal & Film Hollywood'
   },
   {
     id: 'daai-tv',
@@ -434,8 +511,30 @@ const DEFAULT_CHANNELS = [
     ua: 'DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1',
     subtitle: 'CCTV-4 International • Drama, Budaya & Berita Mandarin'
   },
+  {
+    id: 'celestial-movies',
+    name: 'Celestial Movies',
+    category: 'China',
+    quality: 'HD',
+    logo: '/logos/celestial-movies.png',
+    url: 'http://103.165.207.108:8000/play/a00r/index.m3u8',
+    ref: '',
+    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+    subtitle: 'Film Box Office Hong Kong & Mandarin 24 Jam'
+  },
 
   // ==================== KOREA ====================
+  {
+    id: 'tvn-korea',
+    name: 'tvN Korea',
+    category: 'Korea',
+    quality: 'HD',
+    logo: '/logos/tvn-korea.png',
+    url: 'http://103.165.207.108:8000/play/a00o/index.m3u8',
+    ref: '',
+    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+    subtitle: 'Drama Korea Populer, Variety Show & K-Entertainment'
+  },
   {
     id: 'mbc-drama-kr',
     name: 'MBC Korea',
@@ -603,6 +702,39 @@ const DEFAULT_CHANNELS = [
     ref: 'https://www.dens.tv/',
     ua: 'DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1',
     subtitle: 'Voli Proliga, VNL & Olahraga'
+  },
+  {
+    id: 'spotv-hd',
+    name: 'SPOTV',
+    category: 'Sports',
+    quality: 'HD',
+    logo: '/logos/spotv-hd.png',
+    url: 'http://103.165.207.108:8000/play/a00z/index.m3u8',
+    ref: '',
+    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+    subtitle: 'MotoGP, BWF Badminton, Wimbledon & US Open'
+  },
+  {
+    id: 'spotv2-hd',
+    name: 'SPOTV 2',
+    category: 'Sports',
+    quality: 'HD',
+    logo: '/logos/spotv2-hd.png',
+    url: 'http://103.165.207.108:8000/play/a010/index.m3u8',
+    ref: '',
+    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+    subtitle: 'Olahraga Internasional, Motorsport, Golf & Tennis'
+  },
+  {
+    id: 'soccer-channel',
+    name: 'Soccer Channel',
+    category: 'Sports',
+    quality: 'HD',
+    logo: '/logos/soccer-channel.png',
+    url: 'http://103.165.207.108:8000/play/a012/index.m3u8',
+    ref: '',
+    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+    subtitle: 'Pertandingan Sepak Bola & Highlight 24 Jam'
   },
   {
     id: 'dens-live-event',
