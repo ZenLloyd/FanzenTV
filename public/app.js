@@ -737,6 +737,19 @@ const DEFAULT_CHANNELS = [
     subtitle: 'Pertandingan Sepak Bola & Highlight 24 Jam'
   },
   {
+    id: 'real-madrid-tv',
+    name: 'Real Madrid TV',
+    category: 'Sports',
+    quality: '720p',
+    logo: '/logos/real-madrid-tv.png',
+    url: 'https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/master.m3u8',
+    backupUrl: 'https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8',
+    directLocal: true,
+    ref: '',
+    ua: '',
+    subtitle: 'Siaran Resmi Gratis Real Madrid CF • Berita, Latihan & Highlight'
+  },
+  {
     id: 'dens-live-event',
     name: 'Dens Live Event',
     category: 'Sports',
