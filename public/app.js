@@ -64,7 +64,7 @@ const DEFAULT_CHANNELS = [
     quality: '720p50',
     logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Indosiar_2015.svg/512px-Indosiar_2015.svg.png',
     url: 'https://op-group1-densxvisionhd-1.dens.tv/h/h0235/index.m3u8',
-    backupUrl: '/api/vidio?id=205-indosiar',
+    backupUrl: 'http://103.165.207.108:8000/play/a00c/index.m3u8',
     directLocal: true,
     ref: 'https://www.dens.tv/',
     ua: 'DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1',
@@ -77,7 +77,7 @@ const DEFAULT_CHANNELS = [
     quality: '720p50',
     logo: 'https://i.imgur.com/EMmOvnQ.png',
     url: 'https://op-group1-densxvisionhd-1.dens.tv/h/h0217/index.m3u8',
-    backupUrl: '/api/vidio?id=204-sctv',
+    backupUrl: 'http://103.165.207.108:8000/play/a00b/index.m3u8',
     directLocal: true,
     ref: 'https://www.dens.tv/',
     ua: 'DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1',
@@ -89,9 +89,9 @@ const DEFAULT_CHANNELS = [
     category: 'Indonesia',
     quality: 'HD',
     logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Antv_logo.svg/512px-Antv_logo.svg.png',
-    url: 'https://dsgtq5sngxkde.cloudfront.net/antv/index.m3u8',
-    backupUrl: '/api/vidio?id=782-antv',
-    ref: 'https://www.visionplus.id/',
+    url: 'http://103.165.207.108:8000/play/a004/index.m3u8',
+    backupUrl: 'https://dsgtq5sngxkde.cloudfront.net/antv/index.m3u8',
+    ref: '',
     ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
     subtitle: 'Siaran Nasional • Mega Bollywood, Sinema Laga & Hiburan'
   },
@@ -128,7 +128,8 @@ const DEFAULT_CHANNELS = [
     quality: '720p',
     logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Mentari_TV_2022.svg/512px-Mentari_TV_2022.svg.png',
     url: '/api/vidio?id=8237-mentari-tv',
-    subtitle: 'Siaran Nasional • Kartun Anak & Keluarga'
+    externalWatchUrl: 'https://www.vidio.com/live/8237-mentari-tv',
+    subtitle: 'Siaran Nasional • Kartun Anak & Keluarga (Geo-ID Vidio)'
   },
   {
     id: 'tvri-nasional',
@@ -1168,12 +1169,22 @@ function buildStreamUrl(channel) {
 function showOverlay(msg, isError = false) {
   playerOverlay.classList.remove('hidden');
   overlayMessage.textContent = msg;
+  const extBtn = document.getElementById('externalWatchBtn');
   if (isError) {
     playerSpinner.classList.add('hidden');
     overlayActions.classList.remove('hidden');
+    if (extBtn) {
+      if (currentChannel && currentChannel.externalWatchUrl) {
+        extBtn.href = currentChannel.externalWatchUrl;
+        extBtn.classList.remove('hidden');
+      } else {
+        extBtn.classList.add('hidden');
+      }
+    }
   } else {
     playerSpinner.classList.remove('hidden');
     overlayActions.classList.add('hidden');
+    if (extBtn) extBtn.classList.add('hidden');
   }
 }
 
@@ -1475,7 +1486,9 @@ async function playChannel(channel) {
               return;
             }
             showOverlay(
-              `Gagal memuat siaran ${channel.name} (Stream sedang offline / geo-restricted).`,
+              channel.externalWatchUrl
+                ? `${channel.name} dibatasi khusus IP Indonesia oleh sumber resminya (server Vercel berada di Singapura).`
+                : `Gagal memuat siaran ${channel.name} (Stream sedang offline / geo-restricted).`,
               true
             );
             break;
