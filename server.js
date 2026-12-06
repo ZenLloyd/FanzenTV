@@ -541,28 +541,36 @@ function rewriteM3u8(content, baseUrl, ua, ref, hostPrefix = '', cookie = '') {
 
 const VIDIO_RELAY_CACHE = new Map();
 let RELAY_BASE_CACHE = { url: '', exp: 0 };
-const RELAY_DISCOVERY_URL =
+const RELAY_DISCOVERY_URLS = [
   process.env.VIDIO_RELAY_DISCOVERY_URL ||
-  'https://raw.githubusercontent.com/ZenLloyd/FanzenTV/relay-url/relay.json';
+    'https://api.github.com/repos/ZenLloyd/FanzenTV/contents/relay.json?ref=relay-url',
+  'https://raw.githubusercontent.com/ZenLloyd/FanzenTV/relay-url/relay.json'
+];
 
 async function getRelayBaseUrl() {
   const envBase = (process.env.VIDIO_RESOLVER_URL || '').trim().replace(/\/+$/, '');
   if (envBase) return envBase;
   if (RELAY_BASE_CACHE.url && Date.now() < RELAY_BASE_CACHE.exp) return RELAY_BASE_CACHE.url;
-  try {
-    const { res: r } = await fetchRemote(`${RELAY_DISCOVERY_URL}?t=${Math.floor(Date.now() / 30000)}`, {
-      'User-Agent': 'FazenTV-Relay/1.0',
-      'Cache-Control': 'no-cache'
-    });
-    const buf = await readStreamBuffer(r, r.headers['content-encoding']);
-    if ((r.statusCode || 500) >= 400) return '';
-    const parsed = JSON.parse(buf.toString('utf8'));
-    const discovered = (parsed && typeof parsed.url === 'string' ? parsed.url : '').trim().replace(/\/+$/, '');
-    if (discovered.startsWith('https://')) {
-      RELAY_BASE_CACHE = { url: discovered, exp: Date.now() + 60 * 1000 };
-      return discovered;
-    }
-  } catch (_) {}
+  for (const base of RELAY_DISCOVERY_URLS) {
+    try {
+      const headers = {
+        'User-Agent': 'FazenTV-Relay/1.0',
+        'Cache-Control': 'no-cache'
+      };
+      if (base.includes('api.github.com')) {
+        headers.Accept = 'application/vnd.github.raw';
+      }
+      const { res: r } = await fetchRemote(base, headers);
+      const buf = await readStreamBuffer(r, r.headers['content-encoding']);
+      if ((r.statusCode || 500) >= 400) continue;
+      const parsed = JSON.parse(buf.toString('utf8'));
+      const discovered = (parsed && typeof parsed.url === 'string' ? parsed.url : '').trim().replace(/\/+$/, '');
+      if (discovered.startsWith('https://')) {
+        RELAY_BASE_CACHE = { url: discovered, exp: Date.now() + 60 * 1000 };
+        return discovered;
+      }
+    } catch (_) {}
+  }
   return '';
 }
 
