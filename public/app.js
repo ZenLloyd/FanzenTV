@@ -90,9 +90,8 @@ const DEFAULT_CHANNELS = [
     quality: '720p',
     logo: '/logos/antv-hd.svg',
     url: '/api/vidio?id=782-antv',
-    backupUrl: 'https://dsgtq5sngxkde.cloudfront.net/antv/index.m3u8',
     externalWatchUrl: 'https://www.vidio.com/live/782-antv',
-    subtitle: 'Siaran Nasional • Mega Bollywood & Hiburan (Geo-ID Vidio)'
+    subtitle: 'Siaran Nasional • Mega Bollywood & Hiburan (Vidio ID)'
   },
   {
     id: 'mdtv-net-hd',
@@ -1666,10 +1665,15 @@ async function playChannel(channel) {
               playChannel(channel);
               return;
             }
+            const httpCode = data.response && data.response.code;
+            const respText = (data.response && data.response.text) || '';
+            const isRightBlocked = httpCode === 451 || /right_blocked/i.test(respText);
             showOverlay(
-              channel.externalWatchUrl
-                ? `${channel.name} dibatasi khusus IP Indonesia oleh sumber resminya (server Vercel berada di Singapura).`
-                : `Gagal memuat siaran ${channel.name} (Stream sedang offline / geo-restricted).`,
+              isRightBlocked
+                ? `Acara ${channel.name} saat ini sedang diblackout hak siar streaming oleh Vidio — otomatis menyala lagi setelah acara selesai.`
+                : channel.externalWatchUrl
+                  ? `${channel.name} butuh relay lokal aktif (atau klik Tonton di Vidio).`
+                  : `Gagal memuat siaran ${channel.name} (Stream sedang offline / geo-restricted).`,
               true
             );
             break;

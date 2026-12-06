@@ -592,12 +592,19 @@ async function resolveViaRemoteRelay(slug) {
       throw new Error(`Relay HTTP ${r.statusCode}: ${buf.toString('utf8').slice(0, 120)}`);
     }
     const parsed = JSON.parse(buf.toString('utf8'));
-    if (!parsed || !parsed.hlsUrl) throw new Error('Relay returned no hlsUrl');
+    if (parsed && parsed.rightBlocked) {
+      throw new Error(parsed.error || 'Vidio blackout hak siar (right_blocked)');
+    }
+    if (!parsed || !parsed.hlsUrl) {
+      throw new Error((parsed && parsed.error) || 'Relay returned no hlsUrl');
+    }
     const data = { hlsUrl: parsed.hlsUrl };
     VIDIO_RELAY_CACHE.set(slug, { data, exp: Date.now() + 5 * 60 * 1000 });
     return data;
   } catch (err) {
-    RELAY_BASE_CACHE = { url: '', exp: 0 };
+    if (!/right_blocked/i.test(err.message || '')) {
+      RELAY_BASE_CACHE = { url: '', exp: 0 };
+    }
     throw err;
   }
 }
@@ -819,8 +826,17 @@ const server = http.createServer(async (req, res) => {
       });
       return res.end(rewritten);
     } catch (err) {
-      res.writeHead(502, { 'Content-Type': 'application/json' });
-      return res.end(JSON.stringify({ error: err.message, step }));
+      const msg = err.message || 'Vidio error';
+      const rightBlocked = /right_blocked/i.test(msg);
+      if (mode === 'json') {
+        res.writeHead(200, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'no-cache, no-store, must-revalidate'
+        });
+        return res.end(JSON.stringify({ ok: false, rightBlocked, error: msg, step }));
+      }
+      res.writeHead(rightBlocked ? 451 : 502, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ error: msg, rightBlocked, step }));
     }
   }
 
