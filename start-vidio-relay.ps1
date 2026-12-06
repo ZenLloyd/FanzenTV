@@ -87,11 +87,14 @@ $Payload = (@{ url = $TunnelUrl; updated = (Get-Date).ToUniversalTime().ToString
 $TempJson = Join-Path $ToolsDir 'relay.json'
 [System.IO.File]::WriteAllText($TempJson, $Payload, [System.Text.UTF8Encoding]::new($false))
 
-$BlobHash = (git hash-object -w $TempJson).Trim()
-$TreeInput = "100644 blob $BlobHash`trelay.json`n"
-$TreeHash = ($TreeInput | git mktree).Trim()
-$CommitHash = (git commit-tree $TreeHash -m "Update local Vidio relay URL").Trim()
-git push origin "${CommitHash}:refs/heads/relay-url" --force | Out-Null
+node -e "
+const { execFileSync } = require('child_process');
+const blob = execFileSync('git', ['hash-object', '-w', process.argv[1]], { encoding: 'utf8' }).trim();
+const tree = execFileSync('git', ['mktree'], { input: '100644 blob ' + blob + '\trelay.json\n', encoding: 'utf8' }).trim();
+const commit = execFileSync('git', ['commit-tree', tree, '-m', 'Update local Vidio relay URL'], { encoding: 'utf8' }).trim();
+execFileSync('git', ['push', 'origin', commit + ':refs/heads/relay-url', '--force'], { stdio: 'inherit' });
+" $TempJson
+if ($LASTEXITCODE -ne 0) { throw 'Gagal push relay.json ke branch relay-url' }
 
 Write-Host ''
 Write-Host '==================================================' -ForegroundColor Green
