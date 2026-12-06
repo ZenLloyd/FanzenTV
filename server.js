@@ -539,6 +539,61 @@ function rewriteM3u8(content, baseUrl, ua, ref, hostPrefix = '', cookie = '') {
     .join('\n');
 }
 
+const VIDIO_RELAY_CACHE = new Map();
+let RELAY_BASE_CACHE = { url: '', exp: 0 };
+const RELAY_DISCOVERY_URL =
+  process.env.VIDIO_RELAY_DISCOVERY_URL ||
+  'https://raw.githubusercontent.com/ZenLloyd/FanzenTV/relay-url/relay.json';
+
+async function getRelayBaseUrl() {
+  const envBase = (process.env.VIDIO_RESOLVER_URL || '').trim().replace(/\/+$/, '');
+  if (envBase) return envBase;
+  if (RELAY_BASE_CACHE.url && Date.now() < RELAY_BASE_CACHE.exp) return RELAY_BASE_CACHE.url;
+  try {
+    const { res: r } = await fetchRemote(`${RELAY_DISCOVERY_URL}?t=${Math.floor(Date.now() / 30000)}`, {
+      'User-Agent': 'FazenTV-Relay/1.0',
+      'Cache-Control': 'no-cache'
+    });
+    const buf = await readStreamBuffer(r, r.headers['content-encoding']);
+    if ((r.statusCode || 500) >= 400) return '';
+    const parsed = JSON.parse(buf.toString('utf8'));
+    const discovered = (parsed && typeof parsed.url === 'string' ? parsed.url : '').trim().replace(/\/+$/, '');
+    if (discovered.startsWith('https://')) {
+      RELAY_BASE_CACHE = { url: discovered, exp: Date.now() + 60 * 1000 };
+      return discovered;
+    }
+  } catch (_) {}
+  return '';
+}
+
+async function resolveViaRemoteRelay(slug) {
+  const relayBase = await getRelayBaseUrl();
+  if (!relayBase) return null;
+  const cached = VIDIO_RELAY_CACHE.get(slug);
+  if (cached && Date.now() < cached.exp) return cached.data;
+  const url = `${relayBase}/api/vidio?id=${encodeURIComponent(slug)}&mode=json&norelay=1`;
+  try {
+    const { res: r } = await fetchRemote(url, {
+      'User-Agent': 'FazenTV-Relay/1.0',
+      'ngrok-skip-browser-warning': '1',
+      Accept: 'application/json'
+    });
+    const buf = await readStreamBuffer(r, r.headers['content-encoding']);
+    if ((r.statusCode || 500) >= 400) {
+      RELAY_BASE_CACHE = { url: '', exp: 0 };
+      throw new Error(`Relay HTTP ${r.statusCode}: ${buf.toString('utf8').slice(0, 120)}`);
+    }
+    const parsed = JSON.parse(buf.toString('utf8'));
+    if (!parsed || !parsed.hlsUrl) throw new Error('Relay returned no hlsUrl');
+    const data = { hlsUrl: parsed.hlsUrl };
+    VIDIO_RELAY_CACHE.set(slug, { data, exp: Date.now() + 5 * 60 * 1000 });
+    return data;
+  } catch (err) {
+    RELAY_BASE_CACHE = { url: '', exp: 0 };
+    throw err;
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   const reqUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
 
@@ -549,6 +604,16 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'OPTIONS') {
     res.writeHead(204);
     return res.end();
+  }
+
+  // Relay-only safety lock: when running on user's laptop tunnel, ONLY allow /healthz and /api/vidio?mode=json
+  if (process.env.VIDIO_RELAY_ONLY === '1') {
+    const isHealth = reqUrl.pathname === '/healthz';
+    const isVidioJson = reqUrl.pathname === '/api/vidio' && reqUrl.searchParams.get('mode') === 'json';
+    if (!isHealth && !isVidioJson) {
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ error: 'Relay mode: only /api/vidio?mode=json is enabled' }));
+    }
   }
 
   // 0a. Official RCTI+ Live Resolver (1=RCTI, 2=MNCTV, 3=GTV, 4=iNews)
@@ -659,6 +724,7 @@ const server = http.createServer(async (req, res) => {
   if (reqUrl.pathname === '/api/vidio' || reqUrl.pathname === '/api/live' || reqUrl.pathname === '/api/index.js') {
     const slug = reqUrl.searchParams.get('id');
     const mode = reqUrl.searchParams.get('mode') || '';
+    const noRelay = reqUrl.searchParams.get('norelay') === '1';
     if (!slug) {
       res.writeHead(400, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ error: 'Missing id parameter' }));
@@ -667,7 +733,23 @@ const server = http.createServer(async (req, res) => {
     try {
       step = 'resolveVidioHlsUrl';
       const clientIp = (req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-      const resolved = await resolveVidioHlsUrl(slug, 0, clientIp);
+      let resolved;
+      try {
+        resolved = await resolveVidioHlsUrl(slug, 0, clientIp);
+      } catch (directErr) {
+        if (!noRelay) {
+          step = 'resolveViaRemoteRelay';
+          try {
+            const relayed = await resolveViaRemoteRelay(slug);
+            if (!relayed) throw directErr;
+            resolved = relayed;
+          } catch (relayErr) {
+            throw new Error(`${directErr.message} (Local relay offline: ${relayErr.message})`);
+          }
+        } else {
+          throw directErr;
+        }
+      }
       const ref = 'https://www.vidio.com/';
       const ua =
         'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';
