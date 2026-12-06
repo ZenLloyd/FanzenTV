@@ -24,7 +24,10 @@ if ($SystemCf) {
   $CloudflaredExe = $SystemCf.Source
 } elseif (-not (Test-Path $CloudflaredExe)) {
   Write-Host '[1/4] Mengunduh cloudflared resmi dari Cloudflare...' -ForegroundColor Yellow
-  Invoke-WebRequest -Uri 'https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe' -OutFile $CloudflaredExe -UseBasicParsing
+  & curl.exe -fL --progress-bar -o $CloudflaredExe 'https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe'
+  if ($LASTEXITCODE -ne 0 -or -not (Test-Path $CloudflaredExe)) {
+    throw 'Gagal mengunduh cloudflared.exe'
+  }
   Write-Host '      Selesai diunduh.' -ForegroundColor Green
 }
 
