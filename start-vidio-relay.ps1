@@ -74,7 +74,7 @@ execFileSync('git', ['push', 'origin', commit + ':refs/heads/relay-url', '--forc
 
 function Start-CloudflareTunnel {
   if (Test-Path $TunnelLog) { Remove-Item $TunnelLog -Force -ErrorAction SilentlyContinue }
-  $proc = Start-Process -FilePath $CloudflaredExe -ArgumentList @('tunnel', '--url', "http://127.0.0.1:$Port", '--no-autoupdate', '--logfile', $TunnelLog) -WorkingDirectory $RepoDir -PassThru -NoNewWindow
+  $proc = Start-Process -FilePath $CloudflaredExe -ArgumentList @('tunnel', '--url', "http://127.0.0.1:$Port", '--protocol', 'http2', '--edge-ip-version', '4', '--no-autoupdate', '--logfile', $TunnelLog) -WorkingDirectory $RepoDir -PassThru -NoNewWindow
   $url = ''
   for ($i = 0; $i -lt 45; $i++) {
     Start-Sleep -Seconds 1
