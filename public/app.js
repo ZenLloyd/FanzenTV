@@ -64,7 +64,7 @@ const DEFAULT_CHANNELS = [
     quality: '720p50',
     logo: '/logos/indosiar-hd.svg',
     url: 'https://op-group1-densxvisionhd-1.dens.tv/h/h0235/index.m3u8',
-    backupUrl: 'http://103.165.207.108:8000/play/a00c/index.m3u8',
+    backupUrl: 'https://op-group1-densxvisionhd-1.dens.tv/h/h0235/01.m3u8',
     directLocal: true,
     ref: 'https://www.dens.tv/',
     ua: 'DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1',
@@ -77,7 +77,7 @@ const DEFAULT_CHANNELS = [
     quality: '720p50',
     logo: 'https://i.imgur.com/EMmOvnQ.png',
     url: 'https://op-group1-densxvisionhd-1.dens.tv/h/h0217/index.m3u8',
-    backupUrl: 'http://103.165.207.108:8000/play/a00b/index.m3u8',
+    backupUrl: 'https://op-group1-densxvisionhd-1.dens.tv/h/h0217/02.m3u8',
     directLocal: true,
     ref: 'https://www.dens.tv/',
     ua: 'DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1',
@@ -87,13 +87,12 @@ const DEFAULT_CHANNELS = [
     id: 'antv-hd',
     name: 'ANTV',
     category: 'Indonesia',
-    quality: 'HD',
+    quality: '720p',
     logo: '/logos/antv-hd.svg',
-    url: 'http://103.165.207.108:8000/play/a004/index.m3u8',
+    url: '/api/vidio?id=782-antv',
     backupUrl: 'https://dsgtq5sngxkde.cloudfront.net/antv/index.m3u8',
-    ref: '',
-    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    subtitle: 'Siaran Nasional • Mega Bollywood, Sinema Laga & Hiburan'
+    externalWatchUrl: 'https://www.vidio.com/live/782-antv',
+    subtitle: 'Siaran Nasional • Mega Bollywood & Hiburan (Geo-ID Vidio)'
   },
   {
     id: 'mdtv-net-hd',
@@ -132,48 +131,62 @@ const DEFAULT_CHANNELS = [
     subtitle: 'Siaran Nasional • Kartun Anak & Keluarga (Geo-ID Vidio)'
   },
   {
-    id: 'nickelodeon-hd',
-    name: 'Nickelodeon',
+    id: 'spongebob-pluto',
+    name: 'SpongeBob SquarePants',
     category: 'Indonesia',
-    quality: 'HD',
-    logo: '/logos/nickelodeon-hd.png',
-    url: 'http://103.165.207.108:8000/play/a00v/index.m3u8',
+    quality: '720p',
+    logo: '/logos/spongebob-pluto.png',
+    url: 'https://jmp2.uk/plu-63f87d057533d80008ab9549.m3u8',
     ref: '',
-    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    subtitle: 'Kartun & Keluarga • SpongeBob, The Loud House & PAW Patrol'
+    ua: '',
+    subtitle: 'Nickelodeon FAST • SpongeBob 24 Jam Nonstop'
   },
   {
     id: 'nick-jr-hd',
-    name: 'Nick Jr',
+    name: 'Nick Jr. Pluto TV',
     category: 'Indonesia',
-    quality: 'HD',
+    quality: '720p',
     logo: '/logos/nick-jr-hd.png',
-    url: 'http://103.165.207.108:8000/play/a00u/index.m3u8',
+    url: 'https://jmp2.uk/plu-5ca6748a37b88b269472dad9.m3u8',
+    backupUrl: 'https://jmp2.uk/plu-62bdb75c3afd1200079146a6.m3u8',
     ref: '',
-    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    subtitle: 'Kartun Anak • PAW Patrol, Dora & Blaze'
+    ua: '',
+    subtitle: 'Nickelodeon FAST • PAW Patrol, Dora & Kartun Anak'
   },
   {
-    id: 'dreamworks-hd',
-    name: 'DreamWorks',
+    id: 'totally-turtles',
+    name: 'Totally Turtles (TMNT)',
     category: 'Indonesia',
-    quality: 'HD',
-    logo: '/logos/dreamworks-hd.png',
-    url: 'http://103.165.207.108:8000/play/a00x/index.m3u8',
+    quality: '720p',
+    logo: '/logos/totally-turtles.png',
+    url: 'https://jmp2.uk/plu-5d0c16d686454ead733d08f8.m3u8',
+    backupUrl: 'https://jmp2.uk/plu-62e95265c9fd030007268fb9.m3u8',
     ref: '',
-    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    subtitle: 'Animasi Keluarga • Kung Fu Panda, Trolls & Madagascar'
+    ua: '',
+    subtitle: 'Nickelodeon FAST • Teenage Mutant Ninja Turtles 24 Jam'
   },
   {
-    id: 'cinemachi-kids',
-    name: 'Cinemachi Kids',
+    id: 'cartoon-network-asia',
+    name: 'Cartoon Network Asia',
     category: 'Indonesia',
-    quality: 'HD',
-    logo: '/logos/cinemachi-kids.png',
-    url: 'http://103.165.207.108:8000/play/a00w/index.m3u8',
+    quality: '720p',
+    logo: '/logos/cartoon-network-asia.png',
+    url: 'https://cdn4.skygo.mn/live/disk1/Cartoon_Network/HLSv3-FTA/Cartoon_Network.m3u8',
     ref: '',
-    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    subtitle: 'Film Animasi & Hiburan Anak 24 Jam'
+    ua: '',
+    subtitle: 'Kartun & Animasi • Tom & Jerry, Ben 10, We Bare Bears'
+  },
+  {
+    id: 'lego-channel',
+    name: 'LEGO Channel',
+    category: 'Indonesia',
+    quality: '1080p',
+    logo: '/logos/lego-channel.png',
+    url: 'https://dltiqboxjw21d.cloudfront.net/index.m3u8',
+    backupUrl: 'https://jmp2.uk/plu-60fb01a24795a6000762fe83.m3u8',
+    ref: '',
+    ua: '',
+    subtitle: 'Animasi Keluarga Resmi LEGO • Ninjago, City & Friends'
   },
   {
     id: 'tvri-nasional',
@@ -260,37 +273,40 @@ const DEFAULT_CHANNELS = [
     subtitle: 'Saluran Film Action, Thriller & Box Office 1080p'
   },
   {
-    id: 'rock-action',
-    name: 'ROCK Action',
+    id: 'pluto-tv-action',
+    name: 'Pluto TV Action',
     category: 'Indonesia',
-    quality: 'HD',
-    logo: '/logos/rock-action.png',
-    url: 'http://103.165.207.108:8000/play/a00k/index.m3u8',
+    quality: '720p',
+    logo: '/logos/pluto-tv-action.png',
+    url: 'https://jmp2.uk/plu-561d7d484dc7c8770484914a.m3u8',
+    backupUrl: 'https://jmp2.uk/plu-62ea3c2e4823db00072788ed.m3u8',
     ref: '',
-    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    subtitle: 'Film Aksi, Thriller & Blockbuster 24 Jam'
+    ua: '',
+    subtitle: 'Film Aksi, Blockbuster & Petualangan 24 Jam (Pluto FAST)'
   },
   {
-    id: 'rock-entertainment',
-    name: 'ROCK Entertainment',
+    id: 'amc-thrillers',
+    name: 'AMC Thrillers',
     category: 'Indonesia',
-    quality: 'HD',
-    logo: '/logos/rock-entertainment.png',
-    url: 'http://103.165.207.108:8000/play/a00l/index.m3u8',
+    quality: '1080p',
+    logo: '/logos/amc-thrillers.png',
+    url: 'https://amc-rushbyamc-1-us.vizio.wurl.tv/playlist.m3u8',
+    directLocal: true,
     ref: '',
-    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    subtitle: 'Serial Barat, Reality Show & Hiburan Internasional'
+    ua: '',
+    subtitle: 'Film Aksi, Suspense & Thriller Hollywood 1080p (AMC FAST)'
   },
   {
-    id: 'axn-hd',
-    name: 'AXN',
+    id: 'movies-thriller',
+    name: 'Movies Thriller',
     category: 'Indonesia',
-    quality: 'HD',
-    logo: '/logos/axn-hd.png',
-    url: 'http://103.165.207.108:8000/play/a00n/index.m3u8',
+    quality: '1080p',
+    logo: '/logos/movies-thriller.png',
+    url: 'https://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8',
+    directLocal: true,
     ref: '',
-    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    subtitle: 'Serial Aksi, Kriminal & Film Hollywood'
+    ua: '',
+    subtitle: 'Sinema Thriller, Aksi & Kriminal 1080p 24 Jam'
   },
   {
     id: 'daai-tv',
@@ -512,28 +528,30 @@ const DEFAULT_CHANNELS = [
     subtitle: 'CCTV-4 International • Drama, Budaya & Berita Mandarin'
   },
   {
-    id: 'celestial-movies',
-    name: 'Celestial Movies',
+    id: 'nonstop-kungfu',
+    name: 'NonStop Kung Fu',
     category: 'China',
-    quality: 'HD',
-    logo: '/logos/celestial-movies.png',
-    url: 'http://103.165.207.108:8000/play/a00r/index.m3u8',
+    quality: '720p',
+    logo: '/logos/nonstop-kungfu.png',
+    url: 'https://jmp2.uk/plu-6728d33f030a2c0008edf4be.m3u8',
+    backupUrl: 'https://jmp2.uk/plu-6728d2be529ac9000830dc15.m3u8',
     ref: '',
-    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    subtitle: 'Film Box Office Hong Kong & Mandarin 24 Jam'
+    ua: '',
+    subtitle: 'Film Kung Fu, Bela Diri & Aksi Hong Kong 24 Jam (Pluto FAST)'
   },
 
   // ==================== KOREA ====================
   {
-    id: 'tvn-korea',
-    name: 'tvN Korea',
+    id: 'kcontent-cjenm',
+    name: 'K-Content by CJ ENM',
     category: 'Korea',
-    quality: 'HD',
-    logo: '/logos/tvn-korea.png',
-    url: 'http://103.165.207.108:8000/play/a00o/index.m3u8',
+    quality: '1080p',
+    logo: '/logos/kcontent-cjenm.png',
+    url: 'https://d2q0mzb9bm4w5z.cloudfront.net/68fee8e1_605a_437b_b968_244c3c0d5f24/hls/playlist.m3u8',
+    directLocal: true,
     ref: '',
-    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    subtitle: 'Drama Korea Populer, Variety Show & K-Entertainment'
+    ua: '',
+    subtitle: 'Resmi CJ ENM (Studio tvN) • Drama Korea, Variety & K-Pop 1080p'
   },
   {
     id: 'mbc-drama-kr',
@@ -704,37 +722,50 @@ const DEFAULT_CHANNELS = [
     subtitle: 'Voli Proliga, VNL & Olahraga'
   },
   {
-    id: 'spotv-hd',
-    name: 'SPOTV',
+    id: 'fifa-plus',
+    name: 'FIFA+',
     category: 'Sports',
-    quality: 'HD',
-    logo: '/logos/spotv-hd.png',
-    url: 'http://103.165.207.108:8000/play/a00z/index.m3u8',
+    quality: '1080p',
+    logo: '/logos/fifa-plus.png',
+    url: 'https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8',
+    backupUrl: 'https://d2w9q46ikgrcwx.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-of5cbk3sav3w5/v1/sysdata_s_p_a_fifa_7/samsungheadend_us/latest/main/hls/playlist.m3u8',
     ref: '',
-    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    subtitle: 'MotoGP, BWF Badminton, Wimbledon & US Open'
+    ua: '',
+    subtitle: 'Siaran Resmi FIFA • Sepak Bola, Piala Dunia & Highlight 24 Jam'
   },
   {
-    id: 'spotv2-hd',
-    name: 'SPOTV 2',
+    id: 'dazn-combat',
+    name: 'DAZN Combat',
     category: 'Sports',
-    quality: 'HD',
-    logo: '/logos/spotv2-hd.png',
-    url: 'http://103.165.207.108:8000/play/a010/index.m3u8',
+    quality: '720p',
+    logo: '/logos/dazn-combat.png',
+    url: 'https://jmp2.uk/plu-64d626ac9b414d000820e2fc.m3u8',
     ref: '',
-    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    subtitle: 'Olahraga Internasional, Motorsport, Golf & Tennis'
+    ua: '',
+    subtitle: 'DAZN FAST • Tinju Dunia, MMA & Pertarungan 24 Jam'
   },
   {
-    id: 'soccer-channel',
-    name: 'Soccer Channel',
+    id: 'fox-sports-news',
+    name: 'Fox Sports News',
     category: 'Sports',
-    quality: 'HD',
-    logo: '/logos/soccer-channel.png',
-    url: 'http://103.165.207.108:8000/play/a012/index.m3u8',
+    quality: '1080p',
+    logo: '/logos/fox-sports-news.png',
+    url: 'https://skynewsau-live-premium.akamaized.net/hls/live/2105307/foxsportsnews/live_1080p.m3u8',
+    directLocal: true,
     ref: '',
-    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    subtitle: 'Pertandingan Sepak Bola & Highlight 24 Jam'
+    ua: '',
+    subtitle: 'Berita Olahraga, Analisis & Highlight Dunia 1080p'
+  },
+  {
+    id: 'bellator-mma',
+    name: 'Bellator MMA',
+    category: 'Sports',
+    quality: '720p',
+    logo: '/logos/bellator-mma.png',
+    url: 'https://jmp2.uk/plu-5ebc8688f3697d00072f7cf8.m3u8',
+    ref: '',
+    ua: '',
+    subtitle: 'Bellator FAST • Pertarungan MMA & Highlight 24 Jam'
   },
   {
     id: 'real-madrid-tv',
