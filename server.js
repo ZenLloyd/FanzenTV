@@ -38,7 +38,8 @@ function ipv4Lookup(hostname, options, cb) {
   });
 }
 
-const PORT = process.env.PORT || 3080;
+const PORT = Number(process.env.PORT) || 3080;
+const HOST = process.env.HOST || '0.0.0.0';
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
 const MIME_TYPES = {
@@ -835,6 +836,12 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // Lightweight health check for Cloud Run / container probes
+  if (reqUrl.pathname === '/healthz') {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('ok');
+  }
+
   // Serve cached id.m3u
   if (reqUrl.pathname === '/api/id.m3u') {
     const m3uPath = path.join(__dirname, 'id.m3u');
@@ -861,14 +868,21 @@ const server = http.createServer(async (req, res) => {
     }
     const ext = path.extname(filePath).toLowerCase();
     const mime = MIME_TYPES[ext] || 'application/octet-stream';
-    res.writeHead(200, { 'Content-Type': mime });
+    const headers = { 'Content-Type': mime };
+    if (safePath.startsWith('/logos/') || safePath.startsWith('\\logos\\')) {
+      headers['Cache-Control'] = 'public, max-age=86400';
+    }
+    res.writeHead(200, headers);
     fs.createReadStream(filePath).pipe(res);
   });
 });
 
 if (require.main === module) {
-  server.listen(PORT, () => {
-    console.log(`FazenTV Indonesia running at http://localhost:${PORT}`);
+  server.listen(PORT, HOST, () => {
+    console.log(`FazenTV Indonesia running at http://${HOST}:${PORT}`);
+  });
+  process.on('SIGTERM', () => {
+    server.close(() => process.exit(0));
   });
 }
 
