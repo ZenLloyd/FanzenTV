@@ -1331,13 +1331,14 @@ function buildStreamUrl(channel) {
   if ((channel.directLocal && !channel._forceProxy) || channel.url.startsWith('/api/')) {
     return channel.url;
   }
-  if (!useSmartProxy) {
+  if (!useSmartProxy && !channel._forceProxy) {
     return channel.url;
   }
   const params = new URLSearchParams();
   params.set('url', channel.url);
   if (channel.ua) params.set('ua', channel.ua);
   if (channel.ref) params.set('ref', channel.ref);
+  if (channel._forceProxy) params.set('full', '1');
   return `/api/proxy?${params.toString()}`;
 }
 
@@ -1653,7 +1654,7 @@ async function playChannel(channel) {
       if (data.fatal) {
         switch (data.type) {
           case Hls.ErrorTypes.NETWORK_ERROR:
-            if (channel.directLocal && !channel._forceProxy && !channel.mgtvId) {
+            if (!channel._forceProxy && !channel.mgtvId && !channel.url.startsWith('/api/')) {
               channel._forceProxy = true;
               playChannel(channel);
               return;
@@ -1661,7 +1662,7 @@ async function playChannel(channel) {
             if (channel.backupUrl && channel.url !== channel.backupUrl) {
               channel.url = channel.backupUrl;
               channel.directLocal = false;
-              channel._forceProxy = false;
+              channel._forceProxy = true;
               playChannel(channel);
               return;
             }
@@ -1699,6 +1700,11 @@ async function playChannel(channel) {
     videoPlayer.addEventListener(
       'error',
       () => {
+        if (!channel._forceProxy && !channel.mgtvId && !channel.url.startsWith('/api/')) {
+          channel._forceProxy = true;
+          playChannel(channel);
+          return;
+        }
         showOverlay(`Siaran ${channel.name} gagal dimuat.`, true);
       },
       { once: true }

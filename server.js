@@ -498,7 +498,7 @@ function trimLiveDvrM3u8(content) {
   return [...headerLines, ...lines.slice(firstKeepLine)].join('\n');
 }
 
-function rewriteM3u8(content, baseUrl, ua, ref, hostPrefix = '', cookie = '') {
+function rewriteM3u8(content, baseUrl, ua, ref, hostPrefix = '', cookie = '', forceProxySegments = false) {
   const trimmedContent = trimLiveDvrM3u8(content);
   const lines = trimmedContent.split(/\r?\n/);
   const buildProxyUrl = (rawTarget) => {
@@ -510,18 +510,21 @@ function rewriteM3u8(content, baseUrl, ua, ref, hostPrefix = '', cookie = '') {
     } catch (_) {
       return rawTarget;
     }
-    try {
-      const parsedAbs = new URL(absUrl);
-      const isMediaSeg = /\.(ts|m4s|aac|mp4)(\?|$)/i.test(parsedAbs.pathname);
-      if (isMediaSeg && parsedAbs.protocol === 'https:' && DIRECT_SEGMENT_HOSTS.test(parsedAbs.hostname)) {
-        return absUrl;
-      }
-    } catch (_) {}
+    if (!forceProxySegments) {
+      try {
+        const parsedAbs = new URL(absUrl);
+        const isMediaSeg = /\.(ts|m4s|aac|mp4)(\?|$)/i.test(parsedAbs.pathname);
+        if (isMediaSeg && parsedAbs.protocol === 'https:' && DIRECT_SEGMENT_HOSTS.test(parsedAbs.hostname)) {
+          return absUrl;
+        }
+      } catch (_) {}
+    }
     const params = new URLSearchParams();
     params.set('url', absUrl);
     if (ua) params.set('ua', ua);
     if (ref) params.set('ref', ref);
     if (cookie) params.set('ck', cookie);
+    if (forceProxySegments) params.set('full', '1');
     return `${hostPrefix}/api/proxy?${params.toString()}`;
   };
 
@@ -858,6 +861,7 @@ const server = http.createServer(async (req, res) => {
     const ua = reqUrl.searchParams.get('ua') || '';
     const ref = reqUrl.searchParams.get('ref') || '';
     const ck = reqUrl.searchParams.get('ck') || '';
+    const fullProxy = reqUrl.searchParams.get('full') === '1';
 
     if (!targetUrl) {
       res.writeHead(400, { 'Content-Type': 'application/json' });
@@ -904,7 +908,7 @@ const server = http.createServer(async (req, res) => {
             req.headers.host && !req.headers.host.startsWith('localhost')
               ? `${proto}://${req.headers.host}`
               : '';
-          const rewritten = rewriteM3u8(rawText, finalUrl, ua, ref, hostPrefix, mergedCk);
+          const rewritten = rewriteM3u8(rawText, finalUrl, ua, ref, hostPrefix, mergedCk, fullProxy);
           res.writeHead(200, {
             'Content-Type': 'application/vnd.apple.mpegurl; charset=utf-8',
             'Cache-Control': 'no-cache, no-store, must-revalidate'
